@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Nodewright</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="toolbar">
+    <div class="brand">
+      <img src="assets/logo.svg" class="logo" alt="">
+      <span>Node<b>wright</b></span>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" data-action="new" data-icon="new" title="New diagram (Ctrl+N)"></button>
+      <button class="tb-btn" data-action="open" data-icon="open" title="Open (Ctrl+O)"></button>
+      <button class="tb-btn" data-action="save" data-icon="save" title="Save (Ctrl+S)"></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" data-action="undo" data-icon="undo" title="Undo (Ctrl+Z)"></button>
+      <button class="tb-btn" data-action="redo" data-icon="redo" title="Redo (Ctrl+Y)"></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" data-action="duplicate" data-icon="duplicate" title="Duplicate (Ctrl+D)"></button>
+      <button class="tb-btn" data-action="delete" data-icon="trash" title="Delete (Del)"></button>
+      <button class="tb-btn" data-action="front" data-icon="front" title="Bring to front (Ctrl+])"></button>
+      <button class="tb-btn" data-action="back" data-icon="back" title="Send to back (Ctrl+[)"></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" data-action="alignLeft" data-icon="alignLeft" title="Align left"></button>
+      <button class="tb-btn" data-action="alignCenter" data-icon="alignCenter" title="Align center"></button>
+      <button class="tb-btn" data-action="alignRight" data-icon="alignRight" title="Align right"></button>
+      <button class="tb-btn" data-action="alignTop" data-icon="alignTop" title="Align top"></button>
+      <button class="tb-btn" data-action="alignMiddle" data-icon="alignMiddle" title="Align middle"></button>
+      <button class="tb-btn" data-action="alignBottom" data-icon="alignBottom" title="Align bottom"></button>
+      <button class="tb-btn" data-action="distH" data-icon="distH" title="Distribute horizontally"></button>
+      <button class="tb-btn" data-action="distV" data-icon="distV" title="Distribute vertically"></button>
+    </div>
+    <div class="tb-group">
+      <span class="tb-label">Connector</span>
+      <select id="routing-select" title="Routing for new connectors (also applies to selected connectors)">
+        <option value="orthogonal">Orthogonal</option>
+        <option value="straight">Straight</option>
+        <option value="curved">Curved</option>
+      </select>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" data-action="zoomOut" data-icon="zoomOut" title="Zoom out (Ctrl+-)"></button>
+      <button id="zoom-label" data-action="zoomReset" title="Reset zoom (Ctrl+0)">100%</button>
+      <button class="tb-btn" data-action="zoomIn" data-icon="zoomIn" title="Zoom in (Ctrl+=)"></button>
+      <button class="tb-btn" data-action="fit" data-icon="fit" title="Fit to window (Shift+1)"></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" id="btn-grid" data-action="toggleGrid" data-icon="grid" title="Show grid"></button>
+      <button class="tb-btn" id="btn-snap" data-action="toggleSnap" data-icon="magnet" title="Snap to grid"></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="tb-group last">
+      <button class="tb-text" data-action="exportPng" title="Export PNG (Ctrl+E)"><span data-icon="image"></span>PNG</button>
+      <button class="tb-text" data-action="exportSvg" title="Export SVG (Ctrl+Shift+E)"><span data-icon="code"></span>SVG</button>
+    </div>
+  </header>
+
+  <div id="main">
+    <aside id="palette">
+      <div class="palette-top">
+        <input id="shape-search" type="search" placeholder="Search shapes & icons…" spellcheck="false">
+        <button class="btn" id="import-icon" data-action="importIcon" title="Import your own SVG/PNG icons">Import</button>
+      </div>
+      <div id="palette-list"></div>
+    </aside>
+
+    <section id="canvas-wrap">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid-pattern" patternUnits="userSpaceOnUse" width="20" height="20">
+            <circle cx="1" cy="1" r="1" fill="#cbd5e1"/>
+          </pattern>
+        </defs>
+        <rect id="grid-bg" width="100%" height="100%" fill="url(#grid-pattern)"/>
+        <g id="viewport">
+          <g id="scene"></g>
+          <g id="overlay"></g>
+        </g>
+      </svg>
+      <textarea id="text-editor" spellcheck="false" hidden></textarea>
+      <div id="empty-hint" hidden>
+        <img src="assets/logo.svg" class="eh-logo" alt="">
+        <div class="eh-title">Start your diagram</div>
+        <div class="eh-sub">Drag shapes from the left panel, double-click the canvas to add text, or begin from a template.</div>
+        <div class="eh-tpls" id="eh-tpls"></div>
+      </div>
+    </section>
+
+    <aside id="props"></aside>
+  </div>
+
+  <footer id="status">
+    <span id="st-file">Untitled</span>
+    <span id="st-count"></span>
+    <span id="st-sel"></span>
+    <span class="spacer"></span>
+    <span id="st-pos"></span>
+    <span id="st-zoom">100%</span>
+  </footer>
+
+  <div id="ctx" hidden></div>
+  <div id="modal" hidden></div>
+  <div id="toast"></div>
+
+  <script src="shapes.js"></script>
+  <script src="templates.js"></script>
+  <script src="icons/manifest.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

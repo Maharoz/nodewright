@@ -1,0 +1,44 @@
+{
+  "name": "nodewright",
+  "version": "1.0.0",
+  "description": "Nodewright: a desktop app for crafting technical diagrams: flowcharts, UML, network/cloud architecture, ER and sequence diagrams.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "local.nodewright",
+    "productName": "Nodewright",
+    "icon": "build/icon.png",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "fileAssociations": [
+      {
+        "ext": "tdiag",
+        "name": "Nodewright Diagram",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  }
+}
